@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Império das Doçuras</title>
+<meta name="description" content="Império das Doçuras: ovos de páscoa, tortas, doces finos e salgados artesanais. Peça pelo WhatsApp." />
+<meta property="og:title" content="Império das Doçuras">
+<meta property="og:description" content="Doces artesanais feitos com amor. Peça pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://files.catbox.moe/kv2ttt.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#ffb6c9;
+    --rosa-escuro:#e87ea1;
+    --rosa-suave:#ffe4ec;
+    --creme:#fff7f0;
+    --creme-escuro:#ffeacc;
+    --chocolate:#5a2a1e;
+    --chocolate-claro:#8a4a35;
+    --dourado:#d9a441;
+    --dourado-claro:#f2c96b;
+    --branco:#ffffff;
+    --texto:#3b1f18;
+    --sombra:0 10px 30px -10px rgba(90,42,30,.35);
+    --sombra-forte:0 25px 50px -12px rgba(90,42,30,.4);
+    --gradiente:linear-gradient(135deg,var(--rosa) 0%,var(--dourado) 100%);
+    --gradiente-suave:linear-gradient(135deg,var(--rosa-suave) 0%,var(--creme) 50%,var(--creme-escuro) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',sans-serif;
+    color:var(--texto);
+    background:var(--creme);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Pacifico',cursive;font-weight:400;color:var(--chocolate)}
+  h2{font-size:clamp(2.2rem,4.5vw,3.2rem);text-align:center;margin-bottom:.5rem}
+  h3{font-size:1.5rem;margin-bottom:.5rem}
+  section{padding:6rem 1.5rem;position:relative}
+  .container{max-width:1200px;margin:0 auto}
+  .subtitulo{text-align:center;color:var(--chocolate-claro);margin-bottom:3rem;font-size:1.1rem}
+
+  /* ===== ANIMAÇÕES ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+  @keyframes shine{0%{background-position:-200% center}100%{background-position:200% center}}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,247,240,.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 2px 20px rgba(90,42,30,.08);
+    padding:.85rem 1.5rem;
+    border-bottom:1px solid rgba(232,126,161,.15);
+  }
+  .header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .marca{display:flex;align-items:center;gap:.75rem}
+  .logo{
+    width:55px;height:55px;border-radius:50%;
+    background:var(--gradiente);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Pacifico',cursive;font-size:1.5rem;
+    box-shadow:var(--sombra);
+    overflow:hidden;
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .logo img{width:100%;height:100%;object-fit:cover}
+  .marca-nome{font-family:'Pacifico',cursive;font-size:1.6rem;color:var(--chocolate);line-height:1}
+  .marca-nome small{display:block;font-family:'Nunito',sans-serif;font-size:.7rem;color:var(--rosa-escuro);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+  nav ul{display:flex;gap:1.75rem;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--chocolate);text-decoration:none;font-weight:700;transition:color .3s;position:relative}
+  nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gradiente);transition:width .3s;border-radius:2px}
+  nav a:hover{color:var(--rosa-escuro)}
+  nav a:hover::after{width:100%}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:92vh;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--gradiente-suave);
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:'';position:absolute;border-radius:50%;
+    background:var(--gradiente);opacity:.18;filter:blur(10px);
+  }
+  .hero::before{width:420px;height:420px;top:-110px;left:-110px;animation:float 6s ease-in-out infinite}
+  .hero::after{width:340px;height:340px;bottom:-100px;right:-100px;animation:float 8s ease-in-out infinite reverse}
+  .hero-conteudo{position:relative;z-index:1;animation:fadeUp 1s ease;padding:0 1rem}
+  .hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);color:var(--chocolate);margin-bottom:1.2rem;line-height:1.1}
+  .hero h1 .destaque{
+    background:linear-gradient(90deg,var(--rosa-escuro),var(--dourado),var(--rosa-escuro));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:shine 4s linear infinite;
+  }
+  .hero p{font-size:clamp(1rem,2vw,1.2rem);max-width:640px;margin:0 auto 2.2rem;color:var(--chocolate-claro)}
+  .emojis-flutuantes{font-size:2.8rem;margin-bottom:1.2rem}
+  .emojis-flutuantes span{display:inline-block;animation:bounce 2s ease-in-out infinite;margin:0 .15rem}
+  .emojis-flutuantes span:nth-child(2){animation-delay:.2s}
+  .emojis-flutuantes span:nth-child(3){animation-delay:.4s}
+  .emojis-flutuantes span:nth-child(4){animation-delay:.6s}
+
+  .botoes-hero{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:1rem 2.4rem;
+    background:var(--gradiente);color:#fff;text-decoration:none;
+    border-radius:50px;font-weight:800;border:none;cursor:pointer;
+    font-size:1rem;font-family:inherit;
+    box-shadow:var(--sombra);
+    transition:transform .3s,box-shadow .3s;
+    letter-spacing:.3px;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 35px -10px rgba(232,126,161,.55)}
+  .btn-secundario{background:transparent;color:var(--chocolate);border:2px solid var(--chocolate);box-shadow:none}
+  .btn-secundario:hover{background:var(--chocolate);color:#fff}
+
+  /* ===== SOBRE ===== */
+  .sobre{background:var(--branco)}
+  .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2rem}
+  .sobre-imagem{
+    background:var(--gradiente);
+    aspect-ratio:1;border-radius:24px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:1.2rem;text-align:center;padding:1rem;
+    box-shadow:var(--sombra-forte);
+    overflow:hidden;
+    transition:transform .5s;
+    position:relative;
+  }
+  .sobre-imagem::after{
+    content:'';position:absolute;inset:-10px;
+    background:var(--gradiente);opacity:.3;z-index:-1;
+    border-radius:28px;filter:blur(20px);
+  }
+  .sobre-imagem:hover{transform:rotate(-2deg) scale(1.02)}
+  .sobre-imagem img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+  .sobre-texto p{margin-bottom:1rem;font-size:1.05rem}
+  .diferenciais{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:1.75rem}
+  .diferencial{
+    background:var(--creme);padding:1.2rem .5rem;border-radius:16px;
+    text-align:center;transition:transform .3s,box-shadow .3s;
+    border:1px solid transparent;
+  }
+  .diferencial:hover{transform:translateY(-5px);border-color:var(--rosa);box-shadow:var(--sombra)}
+  .diferencial .icone{font-size:2rem;display:block;margin-bottom:.4rem}
+  .diferencial strong{color:var(--chocolate);font-size:.9rem}
+
+  /* ===== GALERIA COM FILTROS ===== */
+  .galeria{background:linear-gradient(180deg,var(--creme) 0%,var(--creme-escuro) 100%)}
+  .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;margin:2rem 0 3rem}
+  .filtro-btn{
+    padding:.7rem 1.5rem;border:2px solid var(--rosa-escuro);
+    background:transparent;color:var(--chocolate);
+    border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;
+    transition:all .3s;
+  }
+  .filtro-btn:hover{background:var(--rosa);color:#fff;transform:translateY(-2px)}
+  .filtro-btn.ativo{background:var(--gradiente);color:#fff;border-color:transparent;box-shadow:var(--sombra)}
+
+  .grade-produtos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.75rem}
+  .card{
+    background:#fff;border-radius:24px;overflow:hidden;
+    box-shadow:var(--sombra);
+    transition:transform .4s,box-shadow .4s;
+    animation:fadeUp .5s ease both;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 25px 45px -10px rgba(90,42,30,.35)}
+  .card-imagem{
+    aspect-ratio:1;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--rosa-suave),var(--creme-escuro));
+  }
+  .card-imagem img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .card-imagem img{transform:scale(1.08)}
+  .card-tag{
+    position:absolute;top:.85rem;right:.85rem;z-index:2;
+    background:rgba(255,255,255,.95);color:var(--chocolate);
+    padding:.35rem .85rem;border-radius:50px;
+    font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 4px 12px rgba(90,42,30,.15);
+  }
+  .card-cta{
+    position:absolute;inset:auto 0 0 0;
+    padding:1rem;
+    background:linear-gradient(to top,rgba(90,42,30,.9),transparent);
+    color:#fff;font-weight:700;text-align:center;
+    opacity:0;transition:opacity .3s;
+    text-decoration:none;
+  }
+  .card:hover .card-cta{opacity:1}
+
+  /* ===== DEPOIMENTOS ===== */
+  .depoimentos{background:var(--branco)}
+  .grade-depoimentos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.75rem;margin-top:2.5rem}
+  .depoimento{
+    background:var(--creme);padding:2.2rem 1.75rem 1.75rem;border-radius:20px;
+    position:relative;transition:transform .3s,box-shadow .3s;
+    border:1px solid rgba(232,126,161,.15);
+  }
+  .depoimento:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+  .depoimento::before{
+    content:'"';position:absolute;top:-25px;left:15px;
+    font-family:'Pacifico',cursive;font-size:5.5rem;color:var(--rosa);line-height:1;
+  }
+  .depoimento p{font-style:italic;margin-bottom:1rem;position:relative;z-index:1}
+  .depoimento strong{color:var(--rosa-escuro)}
+  .estrelas{color:var(--dourado);margin-top:.5rem;letter-spacing:2px}
+
+  /* ===== FORMULÁRIO ===== */
+  .contato{
+    background:linear-gradient(135deg,var(--rosa) 0%,var(--dourado) 100%);
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .contato::before,.contato::after{
+    content:'';position:absolute;border-radius:50%;
+    background:rgba(255,255,255,.15);
+  }
+  .contato::before{width:280px;height:280px;top:-80px;right:-80px;animation:float 7s ease-in-out infinite}
+  .contato::after{width:220px;height:220px;bottom:-60px;left:-60px;animation:float 9s ease-in-out infinite reverse}
+  .contato .container{position:relative;z-index:1}
+  .contato h2{color:#fff}
+  .contato .subtitulo{color:rgba(255,255,255,.95)}
+  form{
+    max-width:620px;margin:2rem auto 0;
+    background:#fff;padding:2.5rem;border-radius:24px;
+    box-shadow:0 25px 60px -10px rgba(0,0,0,.35);
+  }
+  .campo{margin-bottom:1.25rem}
+  .campo label{display:block;margin-bottom:.4rem;font-weight:700;color:var(--chocolate)}
+  .campo input,.campo select,.campo textarea{
+    width:100%;padding:.9rem 1rem;border:2px solid #f0e6de;
+    border-radius:12px;font-family:inherit;font-size:1rem;
+    transition:border-color .3s,box-shadow .3s;background:#fff;color:var(--texto);
+  }
+  .campo input:focus,.campo select:focus,.campo textarea:focus{
+    outline:none;border-color:var(--rosa-escuro);
+    box-shadow:0 0 0 4px rgba(232,126,161,.15);
+  }
+  .campo textarea{resize:vertical;min-height:110px}
+  form .btn{width:100%;margin-top:.5rem}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--chocolate);color:#fff;padding:3.5rem 1.5rem 1.5rem;text-align:center}
+  footer h3{color:#fff;font-size:1.8rem}
+  footer .redes{display:flex;justify-content:center;gap:1rem;margin:1.75rem 0}
+  footer .redes a{
+    color:#fff;text-decoration:none;
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(255,255,255,.1);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:transform .3s,background .3s;
+    font-size:1.3rem;
+  }
+  footer .redes a:hover{background:var(--rosa-escuro);transform:translateY(-3px) rotate(10deg)}
+  footer .credito{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15);font-size:.9rem;color:rgba(255,255,255,.7)}
+  footer .credito a{color:var(--rosa);font-weight:700;text-decoration:none}
+  footer .credito a:hover{text-decoration:underline}
+
+  /* ===== BOTÃO WHATSAPP FLUTUANTE ===== */
+  .whats-float{
+    position:fixed;bottom:22px;right:22px;z-index:99;
+    width:62px;height:62px;border-radius:50%;
+    background:#25d366;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2rem;text-decoration:none;
+    box-shadow:0 10px 25px rgba(37,211,102,.45);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  .whats-float:hover{transform:scale(1.1)}
+
+  /* ===== RESPONSIVO ===== */
+  @media(max-width:768px){
+    section{padding:3.5rem 1rem}
+    .sobre-grid{grid-template-columns:1fr}
+    nav ul{gap:1rem;font-size:.9rem}
+    .diferenciais{grid-template-columns:repeat(3,1fr)}
+    form{padding:1.5rem}
+    .header-inner{flex-direction:column}
+  }
+  @media(max-width:480px){
+    .marca-nome{font-size:1.35rem}
+    .diferenciais{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-inner">
+    <div class="marca">
+      <div class="logo">
+        <img src="https://files.catbox.moe/kv2ttt.png" alt="Logo Império das Doçuras">
+      </div>
+      <div class="marca-nome">
+        Império das Doçuras
+        <small>Feito com amor</small>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Pedir</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-conteudo container">
+    <div class="emojis-flutuantes"><span>🍰</span><span>🧁</span><span>🍪</span><span>🍩</span></div>
+    <h1>Doces que <span class="destaque">encantam</span>,<br>sabores que abraçam</h1>
+    <p>Ovos de páscoa, tortas, doces finos e salgados artesanais feitos com carinho e ingredientes selecionados para tornar seu momento ainda mais especial.</p>
+    <div class="botoes-hero">
+      <a href="#contato" class="btn">Fazer meu pedido</a>
+      <a href="#galeria" class="btn btn-secundario">Ver galeria</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre" class="sobre">
+  <div class="container">
+    <h2 class="reveal">Nossa história</h2>
+    <p class="subtitulo reveal">Um pedacinho de amor em cada mordida</p>
+    <div class="sobre-grid">
+      <div class="sobre-imagem reveal">
+        <img src="https://files.catbox.moe/u4dmy3.png" alt="Nossa confeitaria">
+      </div>
+      <div class="sobre-texto reveal">
+        <p>O <strong>Império das Doçuras</strong> nasceu do sonho de transformar momentos comuns em memórias doces e inesquecíveis. Cada receita é preparada com dedicação, respeitando o tempo certo, os ingredientes de qualidade e, principalmente, muito carinho.</p>
+        <p>Trabalhamos com <strong>ovos de páscoa artesanais</strong>, <strong>tortas para todas as ocasiões</strong>, <strong>doces finos</strong> e <strong>salgados</strong> perfeitos para festas, eventos e para adoçar seu dia a dia.</p>
+        <div class="diferenciais">
+          <div class="diferencial"><span class="icone">🌟</span><strong>Artesanal</strong></div>
+          <div class="diferencial"><span class="icone">💝</span><strong>Feito com amor</strong></div>
+          <div class="diferencial"><span class="icone">✨</span><strong>Sob encomenda</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA COM FILTROS ============ -->
+<section id="galeria" class="galeria">
+  <div class="container">
+    <h2 class="reveal">Nossa galeria</h2>
+    <p class="subtitulo reveal">Escolha uma categoria e se apaixone</p>
+
+    <div class="filtros reveal">
+      <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+      <button class="filtro-btn" data-filtro="pascoa">🥚 Ovos de Páscoa</button>
+      <button class="filtro-btn" data-filtro="tortas">🎂 Tortas</button>
+      <button class="filtro-btn" data-filtro="doces">🍬 Doces</button>
+      <button class="filtro-btn" data-filtro="salgados">🥟 Salgados</button>
+    </div>
+
+    <div class="grade-produtos" id="grade">
+
+      <!-- OVOS DE PÁSCOA -->
+      <div class="card" data-categoria="pascoa">
+        <div class="card-imagem">
+          <span class="card-tag">Páscoa</span>
+          <img src="https://files.catbox.moe/ogkq7v.png" alt="Ovo de páscoa artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="pascoa">
+        <div class="card-imagem">
+          <span class="card-tag">Páscoa</span>
+          <img src="https://files.catbox.moe/j1ws2q.png" alt="Ovo de páscoa artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="pascoa">
+        <div class="card-imagem">
+          <span class="card-tag">Páscoa</span>
+          <img src="https://files.catbox.moe/py5btb.png" alt="Ovo de páscoa artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+
+      <!-- TORTAS -->
+      <div class="card" data-categoria="tortas">
+        <div class="card-imagem">
+          <span class="card-tag">Torta</span>
+          <img src="https://files.catbox.moe/yq94nt.png" alt="Torta artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="tortas">
+        <div class="card-imagem">
+          <span class="card-tag">Torta</span>
+          <img src="https://files.catbox.moe/ay0wl4.png" alt="Torta artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="tortas">
+        <div class="card-imagem">
+          <span class="card-tag">Torta</span>
+          <img src="https://files.catbox.moe/3kwccz.png" alt="Torta artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+
+      <!-- DOCES -->
+      <div class="card" data-categoria="doces">
+        <div class="card-imagem">
+          <span class="card-tag">Doce</span>
+          <img src="https://files.catbox.moe/i3nr9e.png" alt="Doce fino">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="doces">
+        <div class="card-imagem">
+          <span class="card-tag">Doce</span>
+          <img src="https://files.catbox.moe/2m6k1e.png" alt="Doce fino">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+
+      <!-- SALGADOS -->
+      <div class="card" data-categoria="salgados">
+        <div class="card-imagem">
+          <span class="card-tag">Salgado</span>
+          <img src="https://files.catbox.moe/yw9wi9.png" alt="Salgado artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+      <div class="card" data-categoria="salgados">
+        <div class="card-imagem">
+          <span class="card-tag">Salgado</span>
+          <img src="https://files.catbox.moe/d60999.png" alt="Salgado artesanal">
+          <a href="#contato" class="card-cta">Encomendar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section id="depoimentos" class="depoimentos">
+  <div class="container">
+    <h2 class="reveal">O que dizem sobre nós</h2>
+    <p class="subtitulo reveal">Clientes felizes, corações doces</p>
+    <div class="grade-depoimentos">
+      <div class="depoimento reveal">
+        <p>Simplesmente perfeito! O ovo de páscoa foi um sucesso na família, todo mundo elogiou o sabor e a apresentação.</p>
+        <strong>— Ana Paula</strong>
+        <div class="estrelas">★★★★★</div>
+      </div>
+      <div class="depoimento reveal">
+        <p>Encomendei a torta de chocolate para o aniversário da minha filha e ficou linda e deliciosa. Recomendo demais!</p>
+        <strong>— Juliana R.</strong>
+        <div class="estrelas">★★★★★</div>
+      </div>
+      <div class="depoimento reveal">
+        <p>Os brigadeiros são de outro mundo! Atendimento muito atencioso.</p>
+        <strong>— Camila F.</strong>
+        <div class="estrelas">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULÁRIO ============ -->
+<section id="contato" class="contato">
+  <div class="container">
+    <h2 class="reveal">Faça seu pedido</h2>
+    <p class="subtitulo reveal">Preencha o formulário e envie direto para o nosso WhatsApp 💬</p>
+    <form id="pedido-form" class="reveal">
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" required placeholder="Ex: Maria Silva">
+      </div>
+      <div class="campo">
+        <label for="produto">Categoria</label>
+        <select id="produto" required>
+          <option value="">Selecione uma categoria</option>
+          <option>Ovos de Páscoa</option>
+          <option>Tortas</option>
+          <option>Doces</option>
+          <option>Salgados</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="quantidade">Quantidade</label>
+        <input type="text" id="quantidade" required placeholder="Ex: 50 brigadeiros">
+      </div>
+      <div class="campo">
+        <label for="data">Data desejada</label>
+        <input type="date" id="data" required>
+      </div>
+      <div class="campo">
+        <label for="obs">Observações</label>
+        <textarea id="obs" placeholder="Sabores, decoração, endereço de entrega..."></textarea>
+      </div>
+      <button type="submit" class="btn">📱 Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <h3>Império das Doçuras</h3>
+    <p style="color:rgba(255,255,255,.85)">Doces artesanais feitos com amor 💕</p>
+    <div class="redes">
+      <a href="https://www.instagram.com/imperiodasdocuras_cruz" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+      <a href="#contato" aria-label="WhatsApp">💬</a>
+    </div>
+    <div class="credito">
+      <p>© 2026 Império das Doçuras. Todos os direitos reservados.</p>
+      <p style="margin-top:.5rem">Desenvolvido por <a href="https://instagram.com/maria_mfcosta" target="_blank" rel="noopener">@maria_mfcosta</a></p>
+    </div>
+  </div>
+</footer>
+
+<a href="#contato" class="whats-float" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+  const WHATSAPP_NUMERO = "5575999841252";
+
+  /* Filtros da galeria */
+  const botoes = document.querySelectorAll('.filtro-btn');
+  const cards = document.querySelectorAll('#grade .card');
+  botoes.forEach(btn => {
+    btn.addEventListener('click', () => {
+      botoes.forEach(b => b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+      const filtro = btn.dataset.filtro;
+      cards.forEach(card => {
+        const mostrar = filtro === 'todos' || card.dataset.categoria === filtro;
+        card.style.display = mostrar ? '' : 'none';
+        if (mostrar) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = 'fadeUp .5s ease both';
+        }
+      });
+    });
+  });
+
+  /* Formulário -> WhatsApp */
+  document.getElementById('pedido-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const produto = document.getElementById('produto').value;
+    const qtd = document.getElementById('quantidade').value;
+    const data = document.getElementById('data').value;
+    const obs = document.getElementById('obs').value;
+    const msg = `Olá! Meu nome é *${nome}* e gostaria de fazer um pedido:%0A%0A`
+      + `🍰 *Categoria:* ${produto}%0A`
+      + `🔢 *Quantidade:* ${qtd}%0A`
+      + `📅 *Data desejada:* ${data}%0A`
+      + (obs ? `📝 *Observações:* ${obs}%0A` : '');
+    window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`, '_blank');
+  });
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
